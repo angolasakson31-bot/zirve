@@ -132,7 +132,8 @@ export async function POST(req: NextRequest) {
     // Gerçek dosya içeriğini doğrula (MIME spoofing engelleyen)
     for (const f of rawFiles) {
       try {
-        const buf = Buffer.from(await f.slice(0, 64 * 1024).arrayBuffer()); // ilk 64KB yeterli
+        // Dosyanın tamamı gerekir: kesilmiş WebP (ve başlığı büyük JPEG) okunamaz.
+        const buf = Buffer.from(await f.arrayBuffer());
         const meta = await sharp(buf).metadata();
         if (!meta.format || !allowedFormats.has(meta.format))
           return NextResponse.json({ error: 'Geçersiz dosya içeriği. Sadece gerçek resim dosyaları kabul edilir.' }, { status: 400 });
