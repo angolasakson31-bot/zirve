@@ -31,6 +31,8 @@ export async function demoteStaleChampions(): Promise<void> {
         },
       },
     ],
+    // Mongoose 9 dizi (pipeline) güncellemelerini bu seçenek olmadan reddeder.
+    { updatePipeline: true },
   );
 }
 

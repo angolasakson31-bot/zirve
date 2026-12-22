@@ -100,7 +100,8 @@ export async function POST(req: NextRequest) {
     const photo = await Photo.findOneAndUpdate(
       voteFilter,
       updatePipeline,
-      { new: true }
+      // Mongoose 9 dizi (pipeline) güncellemelerini bu seçenek olmadan reddeder.
+      { new: true, updatePipeline: true }
     );
 
     if (!photo) {
